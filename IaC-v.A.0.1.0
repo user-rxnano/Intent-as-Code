@@ -1,0 +1,324 @@
+Property of DynaDesign AI R&D
+MIT Licensure
+By Sam Hendrick (Shae Kirshle) CEO
+IaC - Intent as Code
+Version: A.0.1.0
+Type: 4-D Fractal RDF
+
+📘 CTO‑AT‑A‑GLANCE: Developer Manual
+
+1. Core Concepts
+
+1.1 Agentic Code Jacket (ACJ)
+The atomic unit of definition.
+
+A jacket defines:
+
+- Who the agent is (RDF identity)  
+- What it does (intents + power functions)  
+- What it can see (data scope)  
+- How it must behave (schemas + security)  
+
+If it’s not in the jacket, the agent cannot do it.
+
+---
+
+1.2 RDF‑Jointed Architecture
+All agents, schemas, power functions, and data nodes are represented as RDF triples.
+
+This gives:
+
+- Global consistency  
+- Semantic linking  
+- Versioned history  
+- Multi‑tenant isolation  
+- 4‑D fractal projections  
+
+RDF is the source of truth.  
+JSON is the runtime projection.
+
+---
+
+1.3 4‑D Fractal JSON Projection
+Every RDF node can be projected into a JSON view along four axes:
+
+- time (versioning, snapshots)  
+- env (dev/stage/prod)  
+- tenant (multi‑tenant isolation)  
+- domain (support, ops, research, etc.)  
+
+This allows:
+
+- Time travel debugging  
+- Multi‑environment consistency  
+- Tenant‑scoped views  
+- Domain‑specific slices  
+
+---
+
+1.4 Schema‑Mandated Integrity
+Every input, output, state update, and event must pass:
+
+- JSON Schema validation  
+- RDF shape validation  
+- mTLS identity authorization  
+
+If any layer fails, the call is rejected.
+
+---
+
+1.5 mTLS Firewall
+Every agent‑to‑agent or agent‑to‑tool call is:
+
+- Authenticated  
+- Authorized  
+- Schema‑validated  
+- Logged  
+
+No exceptions.
+
+---
+
+2. Agent Classes
+
+---
+
+2.1 iac_agent (Work Agent)
+
+Purpose
+Executes intents and power functions.
+
+Responsibilities
+- Run model templates  
+- Execute code bundles  
+- Interact with RDF data  
+- Emit events  
+- Maintain local state  
+
+Cannot
+- Route calls  
+- Compile IaC  
+- Spawn agents  
+
+Defined by
+`hcl
+agenticjacket "iacagent_name" { ... }
+`
+
+---
+
+2.2 metaOrchAgent (Global Orchestrator)
+
+Purpose
+Controls the entire system.
+
+Responsibilities
+- Parse IaC  
+- Compile IaC → RDF  
+- Validate schemas  
+- Build routing tables  
+- Spawn subMetaOrchAgents  
+- Maintain global graph  
+- Enforce global mTLS firewall  
+
+Cannot
+- Execute power functions  
+- Handle domain intents  
+
+Defined by
+`hcl
+metaorchagent "root" { ... }
+`
+
+---
+
+2.3 subMetaOrchAgent (Domain Orchestrator)
+
+Purpose
+Local orchestration for a domain.
+
+Responsibilities
+- Route intents to iac_agents  
+- Enforce domain policies  
+- Maintain domain RDF slice  
+- Validate domain schemas  
+- Delegate to iac_agents  
+
+Cannot
+- Compile IaC  
+- Modify global graph  
+
+Defined by
+`hcl
+submetaorchagent "support" { ... }
+`
+
+---
+
+3. IaC Specification (Developer‑Facing)
+
+This is the canonical format.
+
+---
+
+3.1 Agentic Jacket
+
+`hcl
+agentic_jacket "<name>" {
+    rdf_identity { ... }
+    interface    { ... }
+    behavior     { ... }
+    data_scope   { ... }
+    schemas      { ... }
+    security     { ... }
+}
+`
+
+---
+
+3.2 RDF Identity
+
+`hcl
+rdf_identity {
+    iri     = "agent://<domain>/<name>"
+    type    = ["iac:Agent"]
+    domain  = "<domain>"
+    tenant  = "<tenant>"
+    version = "<semver>"
+}
+`
+
+---
+
+3.3 Interface
+
+`hcl
+interface {
+    intents = ["<prefix>.<action>"]
+    input_schema  = schema.ref.<name>
+    output_schema = schema.ref.<name>
+}
+`
+
+---
+
+3.4 Behavior
+
+`hcl
+behavior {
+    model = "<model_name>"
+    usespowerfunctions = [
+        power_function.ref.<name>
+    ]
+    prompt = <<-EOT
+        Instructional prompt.
+    EOT
+}
+`
+
+---
+
+3.5 Data Scope
+
+`hcl
+data_scope {
+    graph_ro = ["graph://docs/<domain>"]
+    graph_rw = ["graph://state/<tenant>/<domain>"]
+    projection_axes = ["time", "env", "tenant", "domain"]
+}
+`
+
+---
+
+3.6 Schemas
+
+`hcl
+schemas {
+    input  = schema.ref.<name>
+    output = schema.ref.<name>
+    state  = schema.ref.<name>
+    event  = schema.ref.<name>
+}
+`
+
+---
+
+3.7 Security
+
+`hcl
+security {
+    mtls_required = true
+    allowed_callers = ["agent://metaOrch"]
+    allowed_outbound = ["tool://api"]
+}
+`
+
+---
+
+4. Power Function Specification
+
+Power functions are mini‑jackets.
+
+`hcl
+power_function "<name>" {
+    bindstointents = ["<prefix>.<action>"]
+
+    code_bundle "py" {
+        language = "python"
+        index    = "<id>"
+        entry    = "handler"
+        content  = <<-PY
+            # implementation
+        PY
+    }
+
+    model_template {
+        language = "json"
+        index    = "<id>"
+        content  = <<-JSON
+            { ... }
+        JSON
+    }
+
+    input_schema  = schema.ref.<name>
+    output_schema = schema.ref.<name>
+}
+`
+
+---
+
+5. Execution Flow
+
+1. metaOrchAgent loads IaC
+
+2. Compiles IaC → RDF
+
+3. Spawns subMetaOrchAgents
+
+4. subMetaOrchAgents bind to iac_agents
+
+5. Intent arrives
+
+6. subMetaOrchAgent routes to correct iac_agent
+
+7. iac_agent executes power function
+
+8. All calls pass mTLS + schema validation
+
+9. State updates stored in RDF
+
+10. 4‑D JSON projections generated on demand
+
+---
+
+6. CTO‑Level Guarantees
+
+- Deterministic orchestration  
+- Semantic consistency via RDF  
+- Strict integrity via schemas  
+- Zero‑trust via mTLS  
+- Fractal scalability via subMetaOrchAgents  
+- Predictable behavior via jackets  
+- Auditable history via 4‑D projections  
+
+This is a system that scales, debugs, and governs itself.
